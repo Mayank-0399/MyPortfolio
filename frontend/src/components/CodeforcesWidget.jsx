@@ -232,7 +232,7 @@ export default function CodeforcesWidget() {
   };
 
   return (
-    <div className="mt-8 overflow-hidden rounded-[2rem] border border-zinc-300 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+    <div className="mt-8 overflow-hidden rounded-[2rem] border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
       {/* Top Banner / Header */}
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-4">
@@ -242,16 +242,12 @@ export default function CodeforcesWidget() {
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <h3 className="text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl">Codeforces</h3>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-700 border border-cyan-200">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
-                  <span className="relative inline-flex size-2 rounded-full bg-cyan-600"></span>
-                </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-900">
                 {stats.rank}
               </span>
             </div>
             <p className="mt-1 text-sm font-semibold text-zinc-600">
-              Handle: <span className="font-mono text-zinc-950">@{stats.handle}</span>
+              Handle: <span className="font-bold text-zinc-950">@{stats.handle}</span>
             </p>
           </div>
         </div>
@@ -261,7 +257,7 @@ export default function CodeforcesWidget() {
             href={`https://codeforces.com/profile/${stats.handle}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:-translate-y-0.5 hover:bg-emerald-700 shadow-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 shadow-sm"
           >
             Visit Profile <ArrowUpRight size={15} />
           </a>
@@ -271,32 +267,32 @@ export default function CodeforcesWidget() {
       {/* Primary Metrics Grid */}
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {/* Rating */}
-        <div className="rounded-2xl border border-zinc-200 bg-stone-50 p-5 transition hover:border-zinc-300 hover:shadow-sm">
+        <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 transition hover:border-zinc-950">
           <div className="flex items-center justify-between text-zinc-500">
             <span className="text-xs font-bold uppercase tracking-wider">Rating</span>
             <Trophy size={16} className="text-amber-500" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-cyan-700 sm:text-4xl">{stats.rating}</span>
+            <span className="text-3xl font-black text-zinc-950 sm:text-4xl">{stats.rating}</span>
             <span className="text-xs font-bold text-zinc-600">Max: {stats.maxRating}</span>
           </div>
           <p className="mt-1 text-xs font-semibold capitalize text-zinc-600">{stats.rank}</p>
         </div>
 
         {/* Problems Solved */}
-        <div className="rounded-2xl border border-zinc-200 bg-emerald-50/60 p-5 transition hover:border-emerald-300 hover:shadow-sm">
+        <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 transition hover:border-zinc-950">
           <div className="flex items-center justify-between text-zinc-500">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">Solved</span>
-            <CheckCircle2 size={16} className="text-emerald-700" />
+            <span className="text-xs font-bold uppercase tracking-wider">Solved</span>
+            <CheckCircle2 size={16} className="text-emerald-600" />
           </div>
           <div className="mt-3 flex items-baseline gap-1">
-            <span className="text-3xl font-black text-emerald-800 sm:text-4xl">{stats.uniqueSolved}+</span>
+            <span className="text-3xl font-black text-zinc-950 sm:text-4xl">{stats.uniqueSolved}+</span>
           </div>
-          <p className="mt-1 text-xs font-semibold text-emerald-900">Unique Problems</p>
+          <p className="mt-1 text-xs font-semibold text-zinc-600">Unique Problems</p>
         </div>
 
         {/* Submissions */}
-        <div className="rounded-2xl border border-zinc-200 bg-stone-50 p-5 transition hover:border-zinc-300 hover:shadow-sm">
+        <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 transition hover:border-zinc-950">
           <div className="flex items-center justify-between text-zinc-500">
             <span className="text-xs font-bold uppercase tracking-wider">Submissions</span>
             <Activity size={16} className="text-blue-600" />
@@ -310,21 +306,21 @@ export default function CodeforcesWidget() {
         </div>
 
         {/* Consistency / Streak */}
-        <div className="rounded-2xl border border-zinc-200 bg-orange-50/60 p-5 transition hover:border-orange-300 hover:shadow-sm">
+        <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 transition hover:border-zinc-950">
           <div className="flex items-center justify-between text-zinc-500">
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-900">Streak</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Streak</span>
             <Flame size={16} className="text-orange-600" />
           </div>
           <div className="mt-3 flex items-baseline gap-1">
-            <span className="text-3xl font-black text-orange-800 sm:text-4xl">{stats.maxStreak}</span>
-            <span className="text-xs font-bold text-orange-700">Days</span>
+            <span className="text-3xl font-black text-zinc-950 sm:text-4xl">{stats.maxStreak}</span>
+            <span className="text-xs font-bold text-zinc-600">Days</span>
           </div>
-          <p className="mt-1 text-xs font-semibold text-orange-900">{stats.activeDays} Active Days</p>
+          <p className="mt-1 text-xs font-semibold text-zinc-600">{stats.activeDays} Active Days</p>
         </div>
       </div>
 
       {/* Heatmap Section */}
-      <div className="mt-8 rounded-2xl border border-zinc-200 bg-stone-50/70 p-5 sm:p-6">
+      <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -344,7 +340,7 @@ export default function CodeforcesWidget() {
                 {formatDate(hoveredDay.date)}
               </span>
             ) : (
-              <span className="text-xs text-zinc-600 italic">Hover over any cell to view daily activity</span>
+              <span className="text-xs text-zinc-500 italic">Hover over any cell to view daily activity</span>
             )}
           </div>
         </div>
@@ -353,7 +349,7 @@ export default function CodeforcesWidget() {
         <div className="mt-5 overflow-x-auto pb-2">
           <div className="min-w-[760px] select-none">
             {/* Months Row */}
-            <div className="flex text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1.5 pl-7">
+            <div className="flex text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5 pl-7">
               {weeks.map((_, i) => {
                 const match = monthLabels.find((m) => m.weekIndex === i);
                 return (
@@ -367,7 +363,7 @@ export default function CodeforcesWidget() {
             {/* Grid with Day Labels */}
             <div className="flex gap-1.5">
               {/* Day of Week Labels (Mon, Wed, Fri) */}
-              <div className="flex flex-col justify-between py-0.5 text-[10px] font-bold text-zinc-600 w-5 shrink-0 select-none">
+              <div className="flex flex-col justify-between py-0.5 text-[10px] font-bold text-zinc-500 w-5 shrink-0 select-none">
                 <span>Sun</span>
                 <span>Tue</span>
                 <span>Thu</span>
@@ -406,13 +402,13 @@ export default function CodeforcesWidget() {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] text-zinc-600">Less</span>
+                <span className="text-[11px] text-zinc-500">Less</span>
                 <div className="size-3 rounded-[3px] bg-zinc-100 border border-zinc-200" title="0 submissions" />
                 <div className="size-3 rounded-[3px] bg-emerald-200 border border-emerald-300" title="1-2 submissions" />
                 <div className="size-3 rounded-[3px] bg-emerald-400 border border-emerald-500" title="3-5 submissions" />
                 <div className="size-3 rounded-[3px] bg-emerald-600 border border-emerald-700" title="6-8 submissions" />
                 <div className="size-3 rounded-[3px] bg-emerald-800 border border-emerald-900" title="9+ submissions" />
-                <span className="text-[11px] text-zinc-600">More</span>
+                <span className="text-[11px] text-zinc-500">More</span>
               </div>
             </div>
           </div>
@@ -422,17 +418,17 @@ export default function CodeforcesWidget() {
       {/* Top Topic Tags */}
       {stats.topTags && stats.topTags.length > 0 && (
         <div className="mt-6 pt-6 border-t border-zinc-200">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-600">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500">
             Top Categories Solved:
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {stats.topTags.map(({ tag, count }) => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-stone-50 px-3.5 py-1.5 text-xs font-semibold text-zinc-800 transition hover:border-zinc-950 hover:bg-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs font-semibold text-zinc-800 transition hover:border-zinc-950 hover:bg-white"
               >
                 <span className="capitalize">{tag}</span>
-                <span className="rounded-full bg-zinc-200 px-1.5 py-0.5 text-[10px] font-bold text-zinc-700">
+                <span className="rounded-full bg-zinc-200 px-1.5 py-0.5 text-[10px] font-bold text-zinc-900">
                   {count}
                 </span>
               </span>
