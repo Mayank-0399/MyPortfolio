@@ -1,6 +1,6 @@
 export const portfolio = {
   name: "Mayank Singh",
-  role: "Software Development | Full-Stack with specialization in Backend",
+  role: "Software Engineer | AI/ML Engineer | Full Stack Developer | C++, Python, React, Node.js, PyTorch, Hugging Face | B.Tech '27",
   github: "https://github.com/Mayank-0399",
   avatar: "https://github.com/Mayank-0399.png",
   intro:
