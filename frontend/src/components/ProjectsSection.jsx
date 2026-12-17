@@ -8,14 +8,12 @@ import {
   Cpu,
   Database,
   Github,
-  Layers,
-  LayoutGrid,
   Server,
   Sparkles,
   TerminalSquare
 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
-import { getProjectMeta } from "../data/projectMeta.js";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { getProjectMeta, getProjectVideo } from "../data/projectMeta.js";
 import Projects3DStage from "./Projects3DStage.jsx";
 
 const CATEGORIES = ["All", "Full-Stack", "Systems", "AI & Quant"];
@@ -29,6 +27,7 @@ const PROJECT_ICONS = {
 };
 
 function ProjectBlueprintPreview({ project, meta, index, hasLiveApp, isActive, onInspect }) {
+  const videoSrc = getProjectVideo(project);
   return (
     <div className="relative aspect-[16/8] overflow-hidden border-b border-zinc-900 bg-zinc-950 p-4 text-white">
       <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-40" />
@@ -140,6 +139,19 @@ function ProjectBlueprintPreview({ project, meta, index, hasLiveApp, isActive, o
           </svg>
         )}
       </div>
+
+      {videoSrc && (
+        <video
+          className="absolute inset-0 z-[1] h-full w-full object-cover"
+          src={videoSrc}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={`${project.name} project walkthrough`}
+        />
+      )}
 
       {/* Top Row */}
       <div className="relative z-10 flex items-center justify-between">
@@ -320,6 +332,35 @@ function ProjectCard3D({
 
 function Project3DDeck({ projects, activeIndex, onSelectIndex }) {
   const reducedMotion = useReducedMotion();
+  const deckRef = useRef(null);
+  const lastWheelAt = useRef(0);
+
+  useEffect(() => {
+    if (projects.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      onSelectIndex((currentIndex) => (currentIndex + 1) % projects.length);
+    }, 12000);
+    return () => window.clearInterval(timer);
+  }, [onSelectIndex, projects.length]);
+
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck || projects.length < 2) return undefined;
+
+    const handleWheel = (event) => {
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (Math.abs(delta) < 18) return;
+
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastWheelAt.current < 520) return;
+      lastWheelAt.current = now;
+      onSelectIndex((activeIndex + (delta > 0 ? 1 : -1) + projects.length) % projects.length);
+    };
+
+    deck.addEventListener("wheel", handleWheel, { passive: false });
+    return () => deck.removeEventListener("wheel", handleWheel);
+  }, [activeIndex, onSelectIndex, projects.length]);
 
   const handleKeyDown = (e) => {
     if (e.key === "ArrowLeft") {
@@ -338,7 +379,7 @@ function Project3DDeck({ projects, activeIndex, onSelectIndex }) {
       onKeyDown={handleKeyDown}
       aria-label="3D interactive project deck. Use left and right arrow keys to navigate."
     >
-      <div className="relative mx-auto flex h-[455px] max-w-5xl items-center justify-center overflow-hidden [perspective:1400px]">
+      <div ref={deckRef} className="relative mx-auto flex h-[455px] max-w-5xl items-center justify-center overflow-hidden [perspective:1400px]">
         {projects.map((project, idx) => {
           const offset = idx - activeIndex;
           const total = projects.length;
@@ -460,15 +501,16 @@ function Project3DDeck({ projects, activeIndex, onSelectIndex }) {
           Next <ArrowRight size={14} />
         </button>
       </div>
+      <p className="mt-3 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+        Auto-advances every 12 seconds · Scroll with trackpad or use ← → keys
+      </p>
     </div>
   );
 }
 
 export default function ProjectsSection({ projects }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [viewMode, setViewMode] = useState("grid");
   const [activeIndex, setActiveIndex] = useState(0);
-  const stageWrapperRef = useRef(null);
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === "All") return projects;
@@ -483,11 +525,6 @@ export default function ProjectsSection({ projects }) {
   const handleCategoryChange = (cat) => {
     setSelectedCategory(cat);
     setActiveIndex(0);
-  };
-
-  const inspectInStage = (idx) => {
-    setActiveIndex(idx);
-    stageWrapperRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
   return (
@@ -510,7 +547,7 @@ export default function ProjectsSection({ projects }) {
             </h2>
           </motion.div>
 
-          {/* Controls: Category Filter + Grid / 3D Deck Switch */}
+          {/* Project category filters */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex flex-wrap rounded-full border border-zinc-200 bg-zinc-100 p-1">
               {CATEGORIES.map((category) => {
@@ -537,40 +574,11 @@ export default function ProjectsSection({ projects }) {
                 );
               })}
             </div>
-
-            <div className="inline-flex rounded-full border border-zinc-200 bg-zinc-100 p-1">
-              <button
-                type="button"
-                aria-pressed={viewMode === "grid"}
-                onClick={() => setViewMode("grid")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                  viewMode === "grid"
-                    ? "bg-zinc-950 text-white"
-                    : "text-zinc-600 hover:text-zinc-950"
-                }`}
-              >
-                <LayoutGrid size={13} />
-                3D Grid
-              </button>
-              <button
-                type="button"
-                aria-pressed={viewMode === "deck"}
-                onClick={() => setViewMode("deck")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                  viewMode === "deck"
-                    ? "bg-zinc-950 text-white"
-                    : "text-zinc-600 hover:text-zinc-950"
-                }`}
-              >
-                <Layers size={13} />
-                3D Deck
-              </button>
-            </div>
           </div>
         </div>
 
         {/* Interactive Three.js Stage */}
-        <div ref={stageWrapperRef}>
+        <div>
           <Projects3DStage
             projects={filteredProjects}
             activeIndex={safeActiveIndex}
@@ -578,32 +586,11 @@ export default function ProjectsSection({ projects }) {
           />
         </div>
 
-        {/* Project Cards Presentation */}
-        {viewMode === "grid" ? (
-          <motion.div
-            layout
-            className="grid gap-5 pt-0 md:grid-cols-2 xl:grid-cols-3"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project, index) => (
-                <ProjectCard3D
-                  key={project.repo || project.name}
-                  project={project}
-                  index={index}
-                  isActive={index === safeActiveIndex}
-                  onActivate={() => setActiveIndex(index)}
-                  onInspectStage={() => inspectInStage(index)}
-                />
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        ) : (
-          <Project3DDeck
-            projects={filteredProjects}
-            activeIndex={safeActiveIndex}
-            onSelectIndex={setActiveIndex}
-          />
-        )}
+        <Project3DDeck
+          projects={filteredProjects}
+          activeIndex={safeActiveIndex}
+          onSelectIndex={setActiveIndex}
+        />
       </div>
     </section>
   );

@@ -27,13 +27,13 @@ export const fallbackProjects = [
       "A compact Monte Carlo Asian option pricer using historical stock data from yfinance, confidence intervals, convergence CSV exports, plotting, and CLI comparison modes."
   },
   {
-    name: "Paytm Clone",
-    repo: "PaytmApp",
-    language: "JavaScript",
-    href: "https://github.com/Mayank-0399/PaytmApp",
-    liveUrl: "https://github.com/Mayank-0399/PaytmApp",
+    name: "LLM Gateway",
+    repo: "LLM-Gateway",
+    language: "Python",
+    href: "https://github.com/Mayank-0399/LLM-Gateway",
+    liveUrl: "",
     description:
-      "A full-stack Paytm-style app for practicing authentication, user search, balance checks, account routes, protected APIs, and money transfer flows."
+      "An OpenAI-compatible FastAPI gateway with streaming, multi-provider routing, retries, circuit breakers, authentication, rate limits, and semantic caching. Includes SQLite usage tracking, Prometheus/Grafana, OpenTelemetry, Docker, load tests, and routing evaluations."
   },
   {
     name: "Expert Booking",
@@ -80,13 +80,13 @@ const PROJECT_META_BY_REPO = {
     stack: ["Python", "yfinance", "Stochastic", "CLI"],
     metric: "Option Pricing Engine"
   },
-  PaytmApp: {
-    archetype: "vault",
-    accent: "#8b5cf6",
-    secondary: "#38bdf8",
-    category: "Full-Stack",
-    stack: ["MERN", "REST API", "JWT Auth", "Transfers"],
-    metric: "Atomic Ledger Flows"
+  "LLM-Gateway": {
+    archetype: "neural",
+    accent: "#38bdf8",
+    secondary: "#a78bfa",
+    category: "AI & Quant",
+    stack: ["FastAPI", "Python", "Provider Routing", "Prometheus"],
+    metric: "Resilient LLM Routing"
   },
   "Expert-booking": {
     archetype: "orbit",
@@ -119,4 +119,15 @@ export function getProjectMeta(project, index = 0) {
   const byRepo = project?.repo ? PROJECT_META_BY_REPO[project.repo] : null;
   if (byRepo) return byRepo;
   return ARCHETYPE_ROTATION[index % ARCHETYPE_ROTATION.length];
+}
+
+const PROJECT_VIDEOS = {
+  SyncSpace: "/syncspace-demo.mp4",
+  MiniRedisClone: "/miniredis-demo.mp4",
+  "MonteCarlo-Simulation": "/asian-option-pricer-demo.mp4",
+  "LLM-Gateway": "/llm-gateway-demo.mp4"
+};
+
+export function getProjectVideo(project) {
+  return project?.repo ? PROJECT_VIDEOS[project.repo] || null : null;
 }

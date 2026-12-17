@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Move3d, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { getProjectMeta } from "../data/projectMeta.js";
+import { getProjectMeta, getProjectVideo } from "../data/projectMeta.js";
 
 function createArchetypeGroup(THREE, archetype, accentHex, secondaryHex) {
   const group = new THREE.Group();
@@ -226,6 +226,7 @@ export default function Projects3DStage({
 
   const activeProject = projects[activeIndex] || projects[0];
   const meta = getProjectMeta(activeProject, activeIndex);
+  const activeProjectVideo = getProjectVideo(activeProject);
   const hasLiveApp = Boolean(activeProject?.liveUrl && activeProject.liveUrl !== activeProject.href);
 
   useEffect(() => {
@@ -498,11 +499,25 @@ export default function Projects3DStage({
           />
           <div
             ref={hostRef}
-            className={`relative z-[1] flex-1 ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
+            className={`relative z-[1] flex-1 ${isDragging ? "cursor-grabbing" : "cursor-grab"} ${activeProjectVideo ? "opacity-0" : ""}`}
             style={{ position: "absolute", inset: 0 }}
             aria-label={`Interactive 3D Three.js visualization for ${activeProject.name}`}
             role="img"
           />
+
+          {activeProjectVideo && (
+            <video
+              className="absolute inset-0 z-[5] h-full w-full object-cover"
+              src={activeProjectVideo}
+              autoPlay
+              muted
+              loop
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={`${activeProject.name} project walkthrough video`}
+            />
+          )}
 
           <div className="pointer-events-none relative z-10 flex items-center justify-between p-4 text-xs font-bold uppercase tracking-wider text-zinc-300">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-3 py-1 text-white">
@@ -510,11 +525,13 @@ export default function Projects3DStage({
                 className="size-2 rounded-full"
                 style={{ backgroundColor: meta.accent }}
               />
-              3D Preview {String(activeIndex + 1).padStart(2, "0")}
+              {activeProjectVideo ? "Project Video" : "3D Preview"} {String(activeIndex + 1).padStart(2, "0")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-1 text-zinc-300">
-              <Move3d size={13} /> Drag to Rotate
-            </span>
+            {!activeProjectVideo && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-1 text-zinc-300">
+                <Move3d size={13} /> Drag to Rotate
+              </span>
+            )}
           </div>
 
           <div className="pointer-events-none relative z-10 flex items-center justify-between border-t border-white/15 bg-black/70 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-zinc-300">

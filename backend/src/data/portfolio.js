@@ -61,14 +61,14 @@ export const portfolio = {
         "A compact Monte Carlo Asian option pricer using historical stock data from yfinance, confidence intervals, convergence CSV exports, plotting, and CLI comparison modes."
     },
     {
-      name: "Paytm Clone",
-      repo: "PaytmApp",
-      language: "JavaScript",
-      href: "https://github.com/Mayank-0399/PaytmApp",
-      liveUrl: "https://github.com/Mayank-0399/PaytmApp",
+      name: "LLM Gateway",
+      repo: "LLM-Gateway",
+      language: "Python",
+      href: "https://github.com/Mayank-0399/LLM-Gateway",
+      liveUrl: "",
       image: "https://images.unsplash.com/photo-1654277041218-84424c78f0ae?q=80&w=1162&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       description:
-        "A full-stack Paytm-style app for practicing authentication, user search, balance checks, account routes, protected APIs, and money transfer flows."
+        "An OpenAI-compatible FastAPI gateway with streaming, multi-provider routing, retries, circuit breakers, authentication, rate limits, and semantic caching. Includes SQLite usage tracking, Prometheus/Grafana, OpenTelemetry, Docker, load tests, and routing evaluations."
     },
     {
       name: "Expert Booking",
